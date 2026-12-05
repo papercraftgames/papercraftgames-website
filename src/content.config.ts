@@ -29,6 +29,13 @@ const site = defineCollection({
     lede: z.string(),
     itchUrl: z.string().url(),
     fpeUrl: z.string().url(),
+    estragon: z.object({
+      title: z.string(),
+      eyebrow: z.string(),
+      summary: z.string(),
+      siteUrl: z.string().url(),
+      sourceUrl: z.string().url(),
+    }),
   }),
 });
 
