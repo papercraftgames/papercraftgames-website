@@ -347,6 +347,68 @@ ul {
   width: 22rem;
 }
 
+.estragon-section {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  scroll-margin-top: 7.25rem;
+}
+
+.estragon-card {
+  column-gap: clamp(2rem, 5vw, 4rem);
+  background: linear-gradient(120deg, #fffcef 55%, #eef3df);
+  border-left: 0.35rem solid var(--leaf);
+}
+
+.estragon-card .eyebrow {
+  color: var(--leaf-dark);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.estragon-card .engine-copy p:not(.eyebrow) {
+  max-width: 53ch;
+}
+
+.estragon-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 10rem;
+  padding: clamp(1.4rem, 3.6vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  box-shadow: 0.4rem 0.4rem 0 rgba(66, 118, 91, 0.22);
+}
+
+.estragon-art::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0.5rem;
+  border-radius: 0.25rem;
+  background-image: radial-gradient(rgba(66, 118, 91, 0.28) 0.8px, transparent 0.8px);
+  background-size: 0.75rem 0.75rem;
+  content: "";
+}
+
+.estragon-art img {
+  width: 100%;
+  max-width: 18rem;
+  height: auto;
+}
+
+.estragon-card a:focus-visible,
+.top-nav a[href="#estragon"]:focus-visible {
+  outline: 3px solid var(--leaf-dark);
+  outline-offset: 4px;
+}
+
+.estragon-footer-link:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
 .site-footer {
   display: flex;
   align-items: center;
@@ -387,6 +449,15 @@ ul {
     justify-content: center;
   }
 
+  .estragon-section {
+    scroll-margin-top: 0;
+  }
+
+  .estragon-art {
+    justify-self: start;
+    max-width: 26rem;
+  }
+
   .hero,
   .game-panel,
   .engine-card {
@@ -414,7 +485,7 @@ ul {
 @media (max-width: 520px) {
   .top-nav {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.5rem;
     max-width: 22rem;
   }
@@ -424,7 +495,7 @@ ul {
     min-height: 2.35rem;
     align-items: center;
     justify-content: center;
-    padding: 0.35rem 0.45rem;
+    padding: 0.35rem 0.2rem;
     background: rgba(255, 252, 239, 0.74);
     border: 1px solid rgba(28, 42, 49, 0.12);
     border-radius: 0.5rem;

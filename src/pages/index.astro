@@ -5,13 +5,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const games = (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
 const featured = games.find((game) => game.data.featured) ?? games[0];
 const home = await getEntry('site', 'home');
-const homeData = home?.data ?? {
-  title: 'Papercraft Games',
-  eyebrow: 'Cozy handmade games, built in paper layers',
-  lede: 'We make small, tactile adventures with cozy spaces, playful interactions, and the Folded Paper Engine toolchain behind the scenes.',
-  itchUrl: 'https://papercraft-games.itch.io/',
-  fpeUrl: 'https://foldedpaperengine.com',
-};
+if (!home) throw new Error('Missing homepage content');
+const homeData = home.data;
+const { estragon } = homeData;
 ---
 
 <BaseLayout
@@ -25,6 +21,7 @@ const homeData = home?.data ?? {
     <nav class="top-nav" aria-label="Primary navigation">
       <a href="#games" data-analytics-event="nav_click" data-analytics-label="Games">Games</a>
       <a href="#engine" data-analytics-event="nav_click" data-analytics-label="FPE">FPE</a>
+      <a href="#estragon" data-analytics-event="nav_click" data-analytics-label={estragon.title}>{estragon.title}</a>
       <a
         href={homeData.itchUrl}
         target="_blank"
@@ -169,6 +166,49 @@ const homeData = home?.data ?? {
         <img class="engine-logo" src="/images/fpe-logo.png" alt="Folded Paper Engine" loading="lazy" />
       </div>
     </section>
+
+    <section
+      id="estragon"
+      class="section estragon-section"
+      aria-labelledby="estragon-title"
+      data-analytics-view="section_view"
+      data-analytics-label={estragon.title}
+    >
+      <div class="engine-card estragon-card">
+        <div class="engine-copy">
+          <p class="eyebrow">{estragon.eyebrow}</p>
+          <h2 id="estragon-title">{estragon.title}</h2>
+          <p>{estragon.summary}</p>
+          <div class="engine-actions">
+            <a
+              class="button primary"
+              href={estragon.siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-event="cta_click"
+              data-analytics-category="outbound"
+              data-analytics-label="Explore Estragon"
+            >
+              Explore Estragon
+            </a>
+            <a
+              class="button secondary"
+              href={estragon.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-event="cta_click"
+              data-analytics-category="outbound"
+              data-analytics-label="Estragon GitHub"
+            >
+              Estragon on GitHub
+            </a>
+          </div>
+        </div>
+        <div class="estragon-art">
+          <img src="/images/estragon-logo.svg" alt="Estragon logo with its branching tree mark" width="349" height="122" loading="lazy" />
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -195,6 +235,17 @@ const homeData = home?.data ?? {
           data-analytics-label="Folded Paper Engine"
         >
           Folded Paper Engine
+        </a>
+        <a
+          class="estragon-footer-link"
+          href={estragon.siteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-analytics-event="footer_click"
+          data-analytics-category="outbound"
+          data-analytics-label={estragon.title}
+        >
+          {estragon.title}
         </a>
         <a
           href="https://github.com/papercraftgames"
